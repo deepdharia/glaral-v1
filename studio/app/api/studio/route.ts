@@ -15,7 +15,7 @@ export async function POST(r:Request){try{
  if(b.action==='project'){
   const p=b.project;if(!p||typeof p.slug!=='string'||p.slug.length>80||!/^([a-z][a-z0-9]*)(-[a-z0-9]+)*$/.test(p.slug)||['api','admin','projects','feed','pricing','about','privacy','terms','login','auth'].includes(p.slug))return json({error:'Choose a valid project slug.'},400);
   if(typeof p.name!=='string'||!p.name.trim()||p.name.length>80||typeof p.description!=='string'||p.description.length>3000||!['Tools','Apps','Games','Software'].includes(p.category)||!['Free','Paid'].includes(p.pricing)||!['Live','Beta','Coming soon'].includes(p.status))return json({error:'Check the project fields.'},400);
-  p.url=safeUrl(p.url||'');p.checkoutUrl='';p.features=(Array.isArray(p.features)?p.features:[]).slice(0,8).map((x:unknown)=>String(x).slice(0,160));p.tagline=String(p.tagline||'').slice(0,200);p.art=['ledger','prompt','video','drive','cosmic','workbench'].includes(p.art)?p.art:'prompt';p.color=['mint','lilac','peach','blue','yellow'].includes(p.color)?p.color:'mint';
+  p.url=safeUrl(p.url||'');p.checkoutUrl='';p.features=(Array.isArray(p.features)?p.features:[]).slice(0,8).map((x:unknown)=>String(x).slice(0,160));p.tagline=String(p.tagline||'').slice(0,200);p.art=['ledger','prompt','video','drive','cosmic','workbench','audio','shop'].includes(p.art)?p.art:'prompt';p.color=['mint','lilac','peach','blue','yellow'].includes(p.color)?p.color:'mint';
   return json(await rpc(r,'project',p));
  }
  if(b.action==='post'){
